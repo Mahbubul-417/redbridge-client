@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -36,24 +37,43 @@ export default function MyRequestsPage() {
     }, []);
 
     const handleDelete = async (id: string) => {
-  const confirmed = window.confirm(
-    "Are you sure you want to delete this donation request?"
-  );
+        const confirmed = window.confirm(
+            "Are you sure you want to delete this donation request?"
+        );
 
-  if (!confirmed) return;
+        if (!confirmed) return;
 
-  try {
-    await api.delete(`/donation-requests/${id}`);
+        try {
+            await api.delete(`/donation-requests/${id}`);
 
-    setRequests((previous) =>
-      previous.filter((request) => request._id !== id)
-    );
+            setRequests((previous) =>
+                previous.filter((request) => request._id !== id)
+            );
 
-    toast.success("Request deleted successfully.");
-  } catch {
-    toast.error("Failed to delete request.");
-  }
-};
+            toast.success("Request deleted successfully.");
+        } catch {
+            toast.error("Failed to delete request.");
+        }
+    };
+
+    const handleStatusChange = async (
+        id: string,
+        status: "done" | "canceled"
+    ) => {
+        try {
+            await api.patch(`/donation-requests/${id}/status`, { status });
+
+            setRequests((previous) =>
+                previous.map((request) =>
+                    request._id === id ? { ...request, status } : request
+                )
+            );
+
+            toast.success(`Request marked as ${status}.`);
+        } catch {
+            toast.error("Failed to update request status.");
+        }
+    };
 
     return (
         <main className="min-h-screen bg-gray-50 px-6 py-12">
@@ -96,15 +116,21 @@ export default function MyRequestsPage() {
                                 {requests.map((request) => (
                                     <tr key={request._id} className="border-t">
                                         <td className="p-4">{request.recipientName}</td>
+
                                         <td className="p-4 font-semibold text-red-600">
                                             {request.bloodGroup}
                                         </td>
+
                                         <td className="p-4">{request.hospitalName}</td>
+
                                         <td className="p-4">
                                             {request.recipientUpazila}, {request.recipientDistrict}
                                         </td>
+
                                         <td className="p-4">{request.donationDate}</td>
+
                                         <td className="p-4 capitalize">{request.status}</td>
+
                                         <td className="space-x-3 p-4">
                                             <Link
                                                 href={`/donation-requests/${request._id}`}
@@ -114,22 +140,44 @@ export default function MyRequestsPage() {
                                             </Link>
 
                                             {request.status === "pending" && (
-    <>
-        <Link
-            href={`/dashboard/my-requests/${request._id}/edit`}
-            className="font-semibold text-blue-600"
-        >
-            Edit
-        </Link>
+                                                <>
+                                                    <Link
+                                                        href={`/dashboard/my-requests/${request._id}/edit`}
+                                                        className="font-semibold text-blue-600"
+                                                    >
+                                                        Edit
+                                                    </Link>
 
-        <button
-            onClick={() => handleDelete(request._id)}
-            className="font-semibold text-red-700"
-        >
-            Delete
-        </button>
-    </>
-)}
+                                                    <button
+                                                        onClick={() => handleDelete(request._id)}
+                                                        className="font-semibold text-red-700"
+                                                    >
+                                                        Delete
+                                                    </button>
+                                                </>
+                                            )}
+
+                                            {request.status === "inprogress" && (
+                                                <>
+                                                    <button
+                                                        onClick={() =>
+                                                            handleStatusChange(request._id, "done")
+                                                        }
+                                                        className="font-semibold text-green-600"
+                                                    >
+                                                        Done
+                                                    </button>
+
+                                                    <button
+                                                        onClick={() =>
+                                                            handleStatusChange(request._id, "canceled")
+                                                        }
+                                                        className="font-semibold text-red-700"
+                                                    >
+                                                        Cancel
+                                                    </button>
+                                                </>
+                                            )}
                                         </td>
                                     </tr>
                                 ))}
