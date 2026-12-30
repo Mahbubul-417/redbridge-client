@@ -12,8 +12,8 @@ export default function DashboardPage() {
     const { data: session, isPending } = authClient.useSession();
 
     const role = session
-    ? (session.user as { role?: string }).role
-    : undefined;
+        ? (session.user as { role?: string }).role
+        : undefined;
 
     useEffect(() => {
         if (!isPending && !session) {
@@ -42,7 +42,6 @@ export default function DashboardPage() {
                 </p>
 
                 <div className="mt-8 grid gap-6 sm:grid-cols-2">
-
                     <Link
                         href="/donation-requests"
                         className="rounded-xl border bg-white p-6 shadow-sm hover:border-red-500"
@@ -105,6 +104,19 @@ export default function DashboardPage() {
                         </Link>
                     )}
 
+                    {role === "admin" && (
+                        <Link
+                            href="/dashboard/admin/users"
+                            className="rounded-xl border bg-white p-6 shadow-sm hover:border-red-500"
+                        >
+                            <h2 className="text-xl font-bold text-red-600">
+                                Manage Users
+                            </h2>
+                            <p className="mt-2 text-gray-600">
+                                View users, change roles, and block or unblock accounts.
+                            </p>
+                        </Link>
+                    )}
                 </div>
             </div>
         </main>
