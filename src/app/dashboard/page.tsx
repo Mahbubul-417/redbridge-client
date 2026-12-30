@@ -1,10 +1,18 @@
+
 "use client";
 
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import api from "@/lib/api";
+
+interface DashboardStats {
+  totalDonors: number;
+  totalFunding: number;
+  totalDonationRequests: number;
+}
 
 const dashboardItems = [
   {
@@ -48,16 +56,55 @@ export default function DashboardPage() {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
 
+  const [stats, setStats] = useState<DashboardStats>({
+    totalDonors: 0,
+    totalFunding: 0,
+    totalDonationRequests: 0,
+  });
+  const [statsLoading, setStatsLoading] = useState(false);
+
   const role = session
     ? (session.user as { role?: string }).role
     : undefined;
 
   useEffect(() => {
     if (!isPending && !session) {
-      toast.error("Please login first.");
+    //   toast.error("Please login first.");
       router.push("/login");
     }
   }, [session, isPending, router]);
+
+  useEffect(() => {
+    if (isPending || role !== "admin") return;
+
+    let active = true;
+
+    const fetchStats = async () => {
+      try {
+        setStatsLoading(true);
+
+        const response = await api.get("/users/stats");
+
+        if (active) {
+          setStats(response.data.data);
+        }
+      } catch {
+        if (active) {
+          toast.error("Failed to load dashboard statistics.");
+        }
+      } finally {
+        if (active) {
+          setStatsLoading(false);
+        }
+      }
+    };
+
+    fetchStats();
+
+    return () => {
+      active = false;
+    };
+  }, [isPending, role]);
 
   if (isPending || !session) {
     return (
@@ -100,10 +147,33 @@ export default function DashboardPage() {
     ...(role === "admin" ? adminItems : []),
   ];
 
+  const statCards = [
+    {
+      title: "Total Donors",
+      value: stats.totalDonors.toLocaleString(),
+      icon: "🩸",
+      color: "bg-red-50",
+    },
+    {
+      title: "Total Funding",
+      value: `$${(stats.totalFunding / 100).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })}`,
+      icon: "💰",
+      color: "bg-purple-50",
+    },
+    {
+      title: "Total Donation Requests",
+      value: stats.totalDonationRequests.toLocaleString(),
+      icon: "📋",
+      color: "bg-blue-50",
+    },
+  ];
+
   return (
     <main className="min-h-[70vh] bg-gray-50 px-5 py-10 md:px-8 md:py-14">
       <div className="mx-auto max-w-7xl">
-        {/* Welcome Banner */}
         <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-red-700 to-red-500 px-7 py-10 text-white shadow-lg md:px-12 md:py-14">
           <div className="relative z-10">
             <p className="text-sm font-semibold uppercase tracking-widest text-red-100">
@@ -132,7 +202,37 @@ export default function DashboardPage() {
           </div>
         </section>
 
-        {/* Dashboard Cards */}
+        {role === "admin" && (
+          <section className="mt-10">
+            <h2 className="mb-6 text-2xl font-bold text-gray-900">
+              Dashboard Statistics
+            </h2>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {statCards.map((card) => (
+                <div
+                  key={card.title}
+                  className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
+                >
+                  <div
+                    className={`flex h-12 w-12 items-center justify-center rounded-xl text-2xl ${card.color}`}
+                  >
+                    {card.icon}
+                  </div>
+
+                  <p className="mt-5 text-sm font-medium text-gray-500">
+                    {card.title}
+                  </p>
+
+                  <p className="mt-2 text-3xl font-extrabold text-gray-900">
+                    {statsLoading ? "Loading..." : card.value}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         <section className="mt-12">
           <div className="mb-7">
             <h2 className="text-2xl font-bold text-gray-900">
