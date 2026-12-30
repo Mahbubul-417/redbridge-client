@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
 import api from "@/lib/api";
 
 interface DonationRequest {
@@ -39,7 +38,7 @@ export default function DonationRequestsPage() {
 
   return (
     <>
-      <Navbar />
+     
 
       <main className="min-h-screen bg-gray-50 px-6 py-12">
         <div className="mx-auto max-w-7xl">

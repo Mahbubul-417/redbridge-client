@@ -4,8 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import api from "@/lib/api";
-import Navbar from "@/components/Navbar";
+import { authClient } from "@/lib/auth-client";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -19,70 +18,86 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      await api.post("/auth/sign-in/email", {
+      const result = await authClient.signIn.email({
         email,
         password,
       });
 
+      if (result.error) {
+        toast.error(result.error.message || "Invalid email or password.");
+        return;
+      }
+
       toast.success("Login successful!");
+
       router.push("/dashboard");
+      router.refresh();
     } catch {
-      toast.error("Invalid email or password.");
+      toast.error("Login failed. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <>
-      <Navbar />
+    <main className="flex min-h-[75vh] items-center justify-center bg-gray-50 px-4 py-12">
+      <div className="w-full max-w-md rounded-2xl border border-gray-100 bg-white p-8 shadow-lg">
+        <h1 className="text-center text-3xl font-bold text-gray-900">
+          Welcome Back
+        </h1>
 
-      <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12">
-        <div className="w-full max-w-md rounded-xl bg-white p-8 shadow">
-          <h1 className="text-center text-3xl font-bold text-gray-900">
-            Welcome Back
-          </h1>
+        <p className="mt-2 text-center text-gray-600">
+          Login to your RedBridge account.
+        </p>
 
-          <p className="mt-2 text-center text-gray-600">
-            Login to your RedBridge account.
-          </p>
-
-          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+          <div>
+            <label className="mb-2 block text-sm font-medium text-gray-700">
+              Email Address
+            </label>
             <input
               required
               type="email"
-              placeholder="Email Address"
-              className="w-full rounded-lg border px-4 py-3"
+              placeholder="Enter your email"
+              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
+          </div>
 
+          <div>
+            <label className="mb-2 block text-sm font-medium text-gray-700">
+              Password
+            </label>
             <input
               required
               type="password"
-              placeholder="Password"
-              className="w-full rounded-lg border px-4 py-3"
+              placeholder="Enter your password"
+              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
+          </div>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full rounded-lg bg-red-600 py-3 font-semibold text-white hover:bg-red-700 disabled:opacity-50"
-            >
-              {loading ? "Logging in..." : "Login"}
-            </button>
-          </form>
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-lg bg-red-600 py-3 font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {loading ? "Logging in..." : "Login"}
+          </button>
+        </form>
 
-          <p className="mt-6 text-center text-sm text-gray-600">
-            Do not have an account?{" "}
-            <Link href="/register" className="font-semibold text-red-600">
-              Register
-            </Link>
-          </p>
-        </div>
-      </main>
-    </>
+        <p className="mt-6 text-center text-sm text-gray-600">
+          Do not have an account?{" "}
+          <Link
+            href="/register"
+            className="font-semibold text-red-600 hover:underline"
+          >
+            Register
+          </Link>
+        </p>
+      </div>
+    </main>
   );
 }

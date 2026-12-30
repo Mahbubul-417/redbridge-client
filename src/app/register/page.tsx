@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import api from "@/lib/api";
-import Navbar from "@/components/Navbar";
+
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -27,7 +27,7 @@ export default function RegisterPage() {
     try {
       await api.post("/auth/sign-up/email", form);
 
-      toast.success("Registration successful! Please log in.");
+      toast.success("Registration successful!");
       router.push("/login");
     } catch {
       toast.error("Registration failed. Please check your information.");
@@ -38,7 +38,7 @@ export default function RegisterPage() {
 
   return (
     <>
-      <Navbar />
+     
 
       <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12">
         <div className="w-full max-w-lg rounded-xl bg-white p-8 shadow">

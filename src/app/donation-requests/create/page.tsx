@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Navbar from "@/components/Navbar";
 import api from "@/lib/api";
 import toast from "react-hot-toast";
 
@@ -45,7 +44,7 @@ export default function CreateDonationRequestPage() {
 
   return (
     <>
-      <Navbar />
+     
 
       <main className="min-h-screen bg-gray-50 px-4 py-12">
         <div className="mx-auto max-w-2xl rounded-xl bg-white p-8 shadow">
