@@ -20,6 +20,7 @@ interface DonationRequest {
 export default function VolunteerRequestsPage() {
     const [requests, setRequests] = useState<DonationRequest[]>([]);
     const [loading, setLoading] = useState(true);
+    const [filter, setFilter] = useState("all");
 
     useEffect(() => {
         let active = true;
@@ -45,6 +46,11 @@ export default function VolunteerRequestsPage() {
             active = false;
         };
     }, []);
+
+    const filteredRequests =
+        filter === "all"
+            ? requests
+            : requests.filter((request) => request.status === filter);
 
     const handleStatusChange = async (
         id: string,
@@ -81,11 +87,34 @@ export default function VolunteerRequestsPage() {
                     </Link>
                 </div>
 
+                <div className="mb-6 flex items-center gap-3">
+                    <label htmlFor="status-filter" className="font-semibold">
+                        Filter by status:
+                    </label>
+
+                    <select
+                        id="status-filter"
+                        value={filter}
+                        onChange={(e) => setFilter(e.target.value)}
+                        className="rounded-lg border bg-white px-4 py-2"
+                    >
+                        <option value="all">All</option>
+                        <option value="pending">Pending</option>
+                        <option value="inprogress">In Progress</option>
+                        <option value="done">Done</option>
+                        <option value="canceled">Canceled</option>
+                    </select>
+                </div>
+
                 {loading ? (
                     <p className="text-center">Loading requests...</p>
                 ) : requests.length === 0 ? (
                     <p className="text-center text-gray-600">
                         No donation requests found.
+                    </p>
+                ) : filteredRequests.length === 0 ? (
+                    <p className="text-center text-gray-600">
+                        No requests found with this status.
                     </p>
                 ) : (
                     <div className="overflow-x-auto rounded-xl border bg-white">
@@ -103,7 +132,7 @@ export default function VolunteerRequestsPage() {
                             </thead>
 
                             <tbody>
-                                {requests.map((request) => (
+                                {filteredRequests.map((request) => (
                                     <tr key={request._id} className="border-t">
                                         <td className="p-4">{request.recipientName}</td>
                                         <td className="p-4 font-semibold text-red-600">
