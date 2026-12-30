@@ -43,6 +43,18 @@ export default function DashboardPage() {
 
                 <div className="mt-8 grid gap-6 sm:grid-cols-2">
                     <Link
+                        href="/dashboard/profile"
+                        className="rounded-xl border bg-white p-6 shadow-sm hover:border-red-500"
+                    >
+                        <h2 className="text-xl font-bold text-red-600">
+                            My Profile
+                        </h2>
+                        <p className="mt-2 text-gray-600">
+                            View and update your profile information.
+                        </p>
+                    </Link>
+
+                    <Link
                         href="/donation-requests"
                         className="rounded-xl border bg-white p-6 shadow-sm hover:border-red-500"
                     >
@@ -105,17 +117,31 @@ export default function DashboardPage() {
                     )}
 
                     {role === "admin" && (
-                        <Link
-                            href="/dashboard/admin/users"
-                            className="rounded-xl border bg-white p-6 shadow-sm hover:border-red-500"
-                        >
-                            <h2 className="text-xl font-bold text-red-600">
-                                Manage Users
-                            </h2>
-                            <p className="mt-2 text-gray-600">
-                                View users, change roles, and block or unblock accounts.
-                            </p>
-                        </Link>
+                        <>
+                            <Link
+                                href="/dashboard/admin/users"
+                                className="rounded-xl border bg-white p-6 shadow-sm hover:border-red-500"
+                            >
+                                <h2 className="text-xl font-bold text-red-600">
+                                    Manage Users
+                                </h2>
+                                <p className="mt-2 text-gray-600">
+                                    View users, change roles, and block or unblock accounts.
+                                </p>
+                            </Link>
+
+                            <Link
+                                href="/dashboard/all-blood-donation-request"
+                                className="rounded-xl border bg-white p-6 shadow-sm hover:border-red-500"
+                            >
+                                <h2 className="text-xl font-bold text-red-600">
+                                    All Donation Requests
+                                </h2>
+                                <p className="mt-2 text-gray-600">
+                                    View and manage all blood donation requests.
+                                </p>
+                            </Link>
+                        </>
                     )}
                 </div>
             </div>
