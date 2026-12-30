@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 
 const steps = [
@@ -52,14 +53,14 @@ export default function HomePage() {
                 href="/donation-requests"
                 className="rounded-lg bg-red-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-red-200 transition hover:-translate-y-1 hover:bg-red-700"
               >
-                Find Blood →
+                Search Donors →
               </Link>
 
               <Link
                 href="/register"
                 className="rounded-lg border border-gray-300 bg-white px-7 py-3.5 font-semibold text-gray-800 transition hover:-translate-y-1 hover:border-red-500 hover:text-red-600"
               >
-                Become a Donor
+                Join as a Donor
               </Link>
             </div>
 
@@ -156,8 +157,116 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Contact Us */}
+      <section id="contact" className="bg-gray-50 px-6 py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="text-sm font-bold uppercase tracking-widest text-red-600">
+              Get in Touch
+            </span>
+            <h2 className="mt-3 text-3xl font-extrabold text-gray-900 md:text-4xl">
+              Contact Us
+            </h2>
+            <p className="mt-4 leading-7 text-gray-600">
+              Have questions or need assistance? We would love to hear from you.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-10 rounded-2xl border border-gray-100 bg-white p-8 shadow-sm md:grid-cols-2 md:p-12">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900">
+                Let us Talk
+              </h3>
+              <p className="mt-4 leading-7 text-gray-600">
+                Contact the RedBridge team for help, questions, or feedback
+                about our blood donation platform.
+              </p>
+
+              <div className="mt-8">
+                <p className="font-semibold text-gray-900">Contact Number</p>
+                <p className="mt-2 text-gray-600">
+                  [Add your contact number]
+                </p>
+              </div>
+
+              <div className="mt-6">
+                <p className="font-semibold text-gray-900">Email Address</p>
+                <p className="mt-2 text-gray-600">
+                  [Add your contact email]
+                </p>
+              </div>
+            </div>
+
+            <form
+              action="mailto:YOUR_EMAIL_ADDRESS"
+              method="post"
+              encType="text/plain"
+              className="space-y-5"
+            >
+              <div>
+                <label
+                  htmlFor="contact-name"
+                  className="mb-2 block text-sm font-semibold text-gray-700"
+                >
+                  Your Name
+                </label>
+                <input
+                  id="contact-name"
+                  name="Name"
+                  type="text"
+                  required
+                  placeholder="Enter your name"
+                  className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-red-500"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-email"
+                  className="mb-2 block text-sm font-semibold text-gray-700"
+                >
+                  Your Email
+                </label>
+                <input
+                  id="contact-email"
+                  name="Email"
+                  type="email"
+                  required
+                  placeholder="Enter your email"
+                  className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-red-500"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="mb-2 block text-sm font-semibold text-gray-700"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="Message"
+                  rows={5}
+                  required
+                  placeholder="Write your message..."
+                  className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-red-500"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full rounded-lg bg-red-600 px-6 py-3 font-semibold text-white transition hover:bg-red-700"
+              >
+                Send Message →
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
       {/* Call to Action */}
-      <section className="px-6 pb-20">
+      <section className="px-6 pb-20 pt-20">
         <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gray-950 px-6 py-16 text-center md:py-20">
           <span className="text-sm font-bold uppercase tracking-widest text-red-400">
             Be a Lifesaver
