@@ -50,7 +50,7 @@ export default function HomePage() {
 
             <div className="mt-9 flex flex-wrap gap-4">
               <Link
-                href="/donation-requests"
+                href="/search-donors"
                 className="rounded-lg bg-red-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-red-200 transition hover:-translate-y-1 hover:bg-red-700"
               >
                 Search Donors →
