@@ -3,6 +3,7 @@ import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import Chatbot from "@/components/Chatbot";
 
 export const metadata: Metadata = {
   title: "RedBridge | Blood Donation Platform",
@@ -24,6 +25,7 @@ export default function RootLayout({
         <Footer />
 
         <Toaster position="top-right" />
+         <Chatbot />
       </body>
     </html>
   );
