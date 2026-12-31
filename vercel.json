@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://redbridge-server.onrender.com/api/:path*"
+    }
+  ]
+}
